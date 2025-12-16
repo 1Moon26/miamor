@@ -1,0 +1,260 @@
+:root{
+  --bg: #fbf7ef;
+  --card: #fffaf1;
+  --pink: #ff6f7b;
+  --pink-light: #ffd2d7;
+  --env: #f5c6c6;
+  --shadow: 0 18px 40px rgba(0,0,0,.08);
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+}
+
+/* CONTENEDOR GENERAL */
+.page{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+/* TARJETA */
+.card{
+  position: relative;
+  width: min(100%, 1000px);
+  aspect-ratio: 16 / 9;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ===================== */
+/* TÍTULO CURVO */
+/* ===================== */
+.title{
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+}
+
+.title svg{
+  width: 100%;
+  max-height: 220px;
+  margin: 0 auto;
+  display: block;
+}
+
+.titleText{
+  fill: var(--pink);
+  font-weight: 900;
+  font-size: clamp(36px, 6vw, 80px);
+}
+
+/* ===================== */
+/* GLOBOS */
+/* ===================== */
+.balloon{
+  position: absolute;
+  width: clamp(60px, 7vw, 110px);
+  height: clamp(70px, 9vw, 130px);
+  background: var(--pink);
+  border-radius: 50%;
+  opacity: .9;
+}
+
+.balloon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-40%;
+  width:2px;
+  height:40%;
+  background:#7fae7f;
+  transform:translateX(-50%);
+}
+
+.left{ left: clamp(20px, 3vw, 40px); }
+.right{ right: clamp(20px, 3vw, 40px); }
+
+.b1{ top: 25%; }
+.b2{
+  top: 40%;
+  transform: translateX(80px);
+  background: var(--pink-light);
+}
+
+.b3{ top: 25%; }
+.b4{
+  top: 40%;
+  transform: translateX(-80px);
+  background: var(--pink-light);
+}
+
+/* ===================== */
+/* CENTRO */
+/* ===================== */
+.center{
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+}
+
+/* SOBRE */
+.envelope{
+  position: relative;
+  width: clamp(240px, 40vw, 420px);
+  height: clamp(160px, 28vw, 280px);
+}
+
+.env-back{
+  position:absolute;
+  inset: 20% 6% 8%;
+  background: var(--env);
+  border-radius: 16px;
+}
+
+.env-front{
+  position:absolute;
+  left:6%;
+  right:6%;
+  bottom:8%;
+  height:60%;
+  background:#f3bcbc;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  border-radius:16px;
+}
+
+.env-flap{
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:20%;
+  height:50%;
+  background:#f8d0d0;
+  clip-path: polygon(0 0, 50% 70%, 100% 0);
+  border-radius:16px;
+}
+
+/* CARTA */
+.letter{
+  position:absolute;
+  left:14%;
+  right:14%;
+  top:5%;
+  height:60%;
+  background: var(--pink-light);
+  border-radius:16px;
+  z-index:3;
+  padding:12px;
+}
+
+.hearts{
+  color: var(--pink);
+  font-size: 14px;
+}
+
+.lines{
+  margin-top: 10px;
+  height: 40%;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,111,123,.6),
+      rgba(255,111,123,.6) 3px,
+      transparent 3px,
+      transparent 12px
+    );
+}
+
+.lavender{
+  position:absolute;
+  right:12px;
+  top:20px;
+  width:40px;
+  height:60%;
+  background:
+    radial-gradient(circle, #9b6bc4 40%, transparent 41%) 0 0 / 10px 14px repeat-y;
+}
+
+/* CARITA */
+.smile{
+  position:absolute;
+  left:50%;
+  bottom:18%;
+  transform:translateX(-50%);
+  width:40px;
+  height:40px;
+  border:3px solid var(--pink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color: var(--pink);
+  font-weight:bold;
+}
+
+/* ===================== */
+/* NOTAS */
+/* ===================== */
+.note{
+  position:absolute;
+  font-family: "Comic Sans MS", cursive;
+  color: var(--pink);
+  font-size: clamp(12px, 1.8vw, 18px);
+}
+
+.leftNote{
+  left:40px;
+  bottom:30px;
+}
+
+.rightNote{
+  right:40px;
+  bottom:30px;
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+@media (max-width: 700px){
+  .card{
+    aspect-ratio: 4 / 3;
+  }
+
+  .b2, .b4{
+    display:none;
+  }
+}
+.smile{
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.smile:hover{
+  background: rgba(255, 111, 123, 0.15);
+}
+/* Animación de latido (carita) */
+@keyframes heartbeat {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.12); }
+}
+
+.smile{
+  cursor: pointer;
+  transition: background .25s ease, box-shadow .25s ease;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.smile:hover{
+  background: rgba(255, 111, 123, 0.15);
+  box-shadow: 0 10px 20px rgba(255,111,123,.18);
+}

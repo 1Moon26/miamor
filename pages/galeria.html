@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pequeña galería</title>
+  <link rel="stylesheet" href="../css/galeria.css" />
+</head>
+<body>
+
+<main class="page">
+
+  <audio id="song" src="../imagenes/cuandomeenamoro.mp3" preload="auto"></audio>
+
+  <header class="topbar">
+    <h1>Pequeña galería</h1>
+
+    <div class="audioControls">
+      <button id="btnPlay" class="btn small" type="button">▶ Play</button>
+      <button id="btnPause" class="btn small ghost" type="button">⏸ Pause</button>
+    </div>
+  </header>
+
+  <section class="book" aria-label="Galería en páginas">
+
+    <!-- IZQUIERDA: texto -->
+    <aside class="left">
+      <div class="paper">
+        <div class="pageMeta">
+          <span id="counter" class="counter">1 / 15</span>
+        </div>
+
+        <h2 id="title" class="title">Foto 1</h2>
+
+        <!-- ✅ Solo lectura -->
+        <div id="note" class="note" aria-label="Texto de la foto"></div>
+
+        <div class="nav">
+          <button id="btnPrev" class="btn ghost" type="button">← Anterior</button>
+          <button id="btnNext" class="btn" type="button">Siguiente →</button>
+        </div>
+
+        <div class="nav2">
+          <button class="btn ghost" type="button" onclick="window.location.href='menu.html'">
+            ← Regresar al menú
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DERECHA: foto -->
+    <section class="right">
+      <div class="frame" id="frame">
+        <img id="photo" alt="Foto de la galería" />
+      </div>
+    </section>
+
+  </section>
+
+</main>
+
+<script src="../js/galeria.js"></script>
+</body>
+</html>
